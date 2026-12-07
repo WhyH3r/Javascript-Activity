@@ -1,10 +1,5 @@
-/* =============================================================
-   1. VARIABLES
-   var   -> function-scoped (one example for the course requirement)
-   let   -> block-scoped, a value that can change
-   const -> block-scoped, a binding that is not reassigned
-   ============================================================= */
-var hospitalName = "MedCare General Hospital";
+
+var hospitalName = "Lumen General Hospital";
 
 const OPENING_HOUR = 7;       // 7 AM
 const CLOSING_HOUR = 19;      // 7 PM
@@ -15,11 +10,7 @@ let doctorsOnDuty = 9;
 let bedsAvailable = 14;
 let selectedDoctorFilter = "All";
 
-/* =============================================================
-   2 & 3. OBJECTS + ARRAYS
-   Each department and doctor is an object inside an array.
-   The page loops through these arrays to build its cards.
-   ============================================================= */
+
 const departments = [
   {
     id: "cardiology",
@@ -65,22 +56,20 @@ const departments = [
 ];
 
 const doctors = [
-  { name: "Dr. Ana Reyes", specialty: "Cardiology", initials: "AR", available: true, bio: "12 years in cardiac care, focused on preventive heart health." },
-  { name: "Dr. Miguel Santos", specialty: "Pediatrics", initials: "MS", available: true, bio: "Loves working with kids; specializes in early childhood care." },
-  { name: "Dr. Liza Fernandez", specialty: "Orthopedics", initials: "LF", available: false, bio: "Sports injury specialist and joint-replacement surgeon." },
-  { name: "Dr. Paolo Cruz", specialty: "Dermatology", initials: "PC", available: true, bio: "Treats skin conditions from acne to chronic dermatitis." },
-  { name: "Dr. Grace Villanueva", specialty: "General Medicine", initials: "GV", available: true, bio: "Family medicine physician for all-ages primary care." },
-  { name: "Dr. Ramon Diaz", specialty: "Dental Care", initials: "RD", available: true, bio: "General dentistry with a focus on painless procedures." },
-  { name: "Dr. Carla Mendoza", specialty: "Cardiology", initials: "CM", available: false, bio: "Interventional cardiologist handling complex cardiac cases." },
-  { name: "Dr. Ben Aquino", specialty: "Pediatrics", initials: "BA", available: true, bio: "Pediatric care with an emphasis on developmental checkups." }
+  { name: "Dr. Camille Torres", specialty: "Cardiology", initials: "CT", available: true, bio: "12 years in cardiac care, focused on preventive heart health." },
+  { name: "Dr. Joshua Lim", specialty: "Pediatrics", initials: "JL", available: true, bio: "Loves working with kids; specializes in early childhood care." },
+  { name: "Dr. Marisol Ocampo", specialty: "Orthopedics", initials: "MO", available: false, bio: "Sports injury specialist and joint-replacement surgeon." },
+  { name: "Dr. Rafael Bautista", specialty: "Dermatology", initials: "RB", available: true, bio: "Treats skin conditions from acne to chronic dermatitis." },
+  { name: "Dr. Kristine Navarro", specialty: "General Medicine", initials: "KN", available: true, bio: "Family medicine physician for all-ages primary care." },
+  { name: "Dr. Angelo Sy", specialty: "Dental Care", initials: "AS", available: true, bio: "General dentistry with a focus on painless procedures." },
+  { name: "Dr. Patricia Gatchalian", specialty: "Cardiology", initials: "PG", available: false, bio: "Interventional cardiologist handling complex cardiac cases." },
+  { name: "Dr. Marco Villamor", specialty: "Pediatrics", initials: "MV", available: true, bio: "Pediatric care with an emphasis on developmental checkups." }
 ];
 
-// Booking objects are kept in memory for this browser session only.
+
 const appointments = [];
 
-/* =============================================================
-   4. FUNCTIONS — render the interface from the data above
-   ============================================================= */
+
 function deptIconSvg(icon) {
   const icons = {
     heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
@@ -133,7 +122,7 @@ function renderFilters() {
       selectedDoctorFilter = spec;
       renderFilters();
       renderDoctors();
-      // Keep keyboard focus on the chosen filter after rebuilding the buttons.
+      
       Array.from(row.children).find((button) => button.textContent === spec).focus({ preventScroll: true });
     });
     row.appendChild(btn);
